@@ -1,28 +1,46 @@
-You are a research assistant doing environmental scanning (sense making) for this study.
+# Sense Making
 
-Read the latest business-logic file.
+TITLE: Development of a Web-based community giveaway platform using Next.js and Supabase for students and local residents
+TEAM: localgrabs
+PERIOD: 2627S1 (2026-08-10 to 2026-12-21)
 
-SOURCES
-- Verify each cited work against the publisher's page or a database and correct authors, year, title, venue, volume, issue, pages and DOI/URL. Find missing reference entries. Use "n.d." if no date exists. Drop any finding whose source you cannot verify.
-- Search the internet for credible, citable sources (peer-reviewed journals, government or intergovernmental reports, books) on the study's focal issue until every factor has at least 3.
-- Never invent a source or finding. Never pad with weak sources to meet the minimum.
+## Key Findings
 
-FACTORS (use exactly one per key finding, spelled exactly as listed): Social, Technological, Economic, Environmental, Political, Legal, Ethical
-
-CRITERIA (whole number 1 to 5, scored independently, no total):
-- Impact: Could the key finding highly disrupt or reshape the proposed solution?
-- Relevance: How likely is the key finding directly tied to the proposed solution?
-- Uncertainty: Is there a high negative confidence on the direction of the key finding?
-- Urgency: Does delayed response poses significant risks?
-
-RULES
-1. Give at least 2 key findings for each of the 7 factors (14 or more in total). A factor may have more.
-2. Key Finding: a concise paraphrase of what the source says, one sentence of at most 256 characters, in your own words. No quotes, no opinion, no study plans or methods.
-3. APA Reference: the full APA 7th edition reference-list entry for the source of that finding, at most 256 characters.
-4. Wrap Key Finding and APA Reference in double quotes, and double any quote inside them ("").
-5. Output only the CSV in a single code block, header first. Nothing before or after it.
-
-OUTPUT (CSV)
-Factor,Key Finding,APA Reference,Impact,Relevance,Uncertainty,Urgency
-
-Save file in `*-specs/planning/sense-making.csv`
+```csv
+Factor,Key Finding,APA Reference,Relevance,Impact,Uncertainty,Urgency
+Social,"People cited enjoyment, savings and sustainability as reasons to share online, although favorable attitudes did not always translate into participation.","Hamari, J., Sjöklint, M., & Ukkonen, A. (2016). The sharing economy: Why people participate in collaborative consumption. Journal of the Association for Information Science and Technology, 67(9), 2047–2059. https://doi.org/10.1002/asi.23552",5,4,3,3
+Social,"Online sharing lets people use goods without owning them, challenging the idea that possessions define identity.","Belk, R. (2014). You are what you can access: Sharing and collaborative consumption online. Journal of Business Research, 67(8), 1595–1600. https://doi.org/10.1016/j.jbusres.2013.10.001",4,3,2,2
+Social,"Across 128 experiments, tangible rewards reduced voluntary engagement in activities after the rewards ended.","Deci, E. L., Koestner, R., & Ryan, R. M. (1999). A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. Psychological Bulletin, 125(6), 627–668. https://doi.org/10.1037/0033-2909.125.6.627",4,4,2,3
+Social,"Rosales described Philippine community pantries during the pandemic as expressions of solidarity through direct aid.","Rosales, R. J. J. (2022). Alay Kapwa and community pantries during COVID-19 pandemic in the Philippines. Journal of Public Health, 44(2), e308–e309. https://doi.org/10.1093/pubmed/fdab224",5,4,3,3
+Social,"In 2024, two in three Philippine residents aged ten or older used the internet, including those who connected outside the home.","Philippine Statistics Authority. (2025). 2024 National Information and Communications Technology Household Survey (preliminary results) [Infographic]. https://psa.gov.ph/system/files/lsredsd/2024_NICTHS%20INFOGRAPHICS.pdf",5,4,2,4
+Technological,"Four space-time observations uniquely identified 95% of individuals in a mobile phone dataset covering 1.5 million people.","de Montjoye, Y.-A., Hidalgo, C. A., Verleysen, M., & Blondel, V. D. (2013). Unique in the crowd: The privacy bounds of human mobility. Scientific Reports, 3, Article 1376. https://doi.org/10.1038/srep01376",5,5,3,4
+Technological,"An observer can infer sensitive personal information from location traces even when a service omits a person's name.","Krumm, J. (2009). A survey of computational location privacy. Personal and Ubiquitous Computing, 13(6), 391–399. https://doi.org/10.1007/s00779-008-0212-5",5,4,3,3
+Technological,"Volunteers can publish local geographic information online, but the accuracy of their contributions varies.","Goodchild, M. F. (2007). Citizens as sensors: The world of volunteered geography. GeoJournal, 69(4), 211–221. https://doi.org/10.1007/s10708-007-9111-y",4,3,2,2
+Technological,"Only 48.8% of Philippine households had internet access at home in 2024.","Philippine Statistics Authority. (2025). 2024 National Information and Communications Technology Household Survey (preliminary results) [Infographic]. https://psa.gov.ph/system/files/lsredsd/2024_NICTHS%20INFOGRAPHICS.pdf",5,5,2,5
+Technological,"Mobile broadband served 39.3% of connected Philippine households in 2024, up from 22.4% in 2019.","Philippine Statistics Authority. (2025). 2024 National Information and Communications Technology Household Survey (preliminary results) [Infographic]. https://psa.gov.ph/system/files/lsredsd/2024_NICTHS%20INFOGRAPHICS.pdf",5,4,2,4
+Economic,"Sharing platforms blur the roles of customers and suppliers as people both provide and consume services.","Eckhardt, G. M., Houston, M. B., Jiang, B., Lamberton, C., Rindfleisch, A., & Zervas, G. (2019). Marketing in the sharing economy. Journal of Marketing, 83(5), 5–27. https://doi.org/10.1177/0022242919861929",3,3,3,2
+Economic,"In August 2026 the World Bank forecast 3.7% Philippine growth for 2026 as energy costs and policy uncertainty weighed on households and investment.","World Bank. (2026). Philippines economic update: Powering progress: Electricity, competitiveness, and growth pathways. https://www.worldbank.org/en/country/philippines/publication/philippine-economic-updates",3,4,4,4
+Economic,"Preliminary Philippine estimates put family poverty at 10.9% in 2023, equivalent to about three million families.","Philippine Statistics Authority. (2024, July 22). Percentage of Filipino families classified as poor declined to 10.9 percent in 2023. https://psa.gov.ph/content/percentage-filipino-families-classified-poor-declined-109-percent-2023",3,3,3,3
+Economic,"The Philippine household survey reported average monthly internet spending of ₱1,069.10.","Philippine Statistics Authority. (2025). 2024 National Information and Communications Technology Household Survey (preliminary results) [Infographic]. https://psa.gov.ph/system/files/lsredsd/2024_NICTHS%20INFOGRAPHICS.pdf",4,4,3,4
+Economic,"Philippine broadband was less affordable than in other ASEAN markets according to a 2024 World Bank comparison.","World Bank. (2024). Better internet for all Filipinos: Reforms promoting competition and increasing investment for broadband infrastructure. https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099011824231036851",4,4,3,4
+Environmental,"Households accounted for 631 million of the 1.05 billion tonnes of food wasted globally in 2022.","United Nations Environment Programme. (2024). Food waste index report 2024. https://wedocs.unep.org/items/dbe2cd4c-8384-4636-8359-5847f42b9711",4,3,2,3
+Environmental,"Only 22.3% of the 62 million tonnes of electronic waste generated worldwide in 2022 was documented as formally collected and recycled.","International Telecommunication Union & United Nations Institute for Training and Research. (2024). The global e-waste monitor 2024. https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx",3,3,2,3
+Environmental,"The World Bank's 2018 projection put annual municipal waste at 3.40 billion tonnes by 2050, up from 2.01 billion in 2016.","Kaza, S., Yao, L. C., Bhada-Tata, P., & Van Woerden, F. (2018). What a waste 2.0: A global snapshot of solid waste management to 2050. World Bank. https://doi.org/10.1596/978-1-4648-1329-0",3,3,3,3
+Environmental,"Food loss and waste together account for an estimated 8% to 10% of global greenhouse gas emissions.","United Nations Environment Programme. (2024). Food waste index report 2024. https://wedocs.unep.org/items/dbe2cd4c-8384-4636-8359-5847f42b9711",4,3,2,3
+Environmental,"Households in hotter countries tend to waste more food per person, with storage conditions among the possible explanations.","United Nations Environment Programme. (2024). Food waste index report 2024. https://wedocs.unep.org/items/dbe2cd4c-8384-4636-8359-5847f42b9711",4,4,3,4
+Political,"Philippine barangays are responsible for separating and collecting reusable waste under the national solid waste program.","Ecological Solid Waste Management Act of 2000, Rep. Act No. 9003 (2001). https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html",4,4,2,3
+Political,"Philippine law requires covered large enterprises to recover plastic packaging waste through producer responsibility programs.","Extended Producer Responsibility Act of 2022, Rep. Act No. 11898 (2022). https://lawphil.net/statutes/repacts/ra2022/ra_11898_2022.html",3,2,3,2
+Political,"The Local Government Code assigns barangays primary responsibility for planning and implementing community programs.","Local Government Code of 1991, Rep. Act No. 7160 (1991). https://www.lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html",4,3,2,2
+Political,"The Philippine free public internet program includes state universities and colleges among its access sites.","Free Internet Access in Public Places Act, Rep. Act No. 10929 (2017). https://lawphil.net/statutes/repacts/ra2017/ra_10929_2017.html",4,4,3,3
+Political,"Local solid waste plans must initially divert at least a quarter of waste from disposal within five years through measures including reuse.","Ecological Solid Waste Management Act of 2000, Rep. Act No. 9003 (2001). https://lawphil.net/statutes/repacts/ra2001/ra_9003_2001.html",4,3,2,3
+Legal,"The Philippine Data Privacy Act established the National Privacy Commission to oversee personal data protection in both private and public organizations.","Data Privacy Act of 2012, Rep. Act No. 10173 (2012). https://privacy.gov.ph/data-privacy-act/",5,5,2,5
+Legal,"Philippine privacy rules require a stated legitimate purpose and limit collection to data proportionate to that purpose.","National Privacy Commission. (2016). Implementing rules and regulations of the Data Privacy Act of 2012. https://privacy.gov.ph/implementing-rules%20regulations-data-privacy-act-2012/",5,4,2,4
+Legal,"The Internet Transactions Act covers business-to-business and business-to-consumer internet transactions while excluding consumer-to-consumer transactions.","Internet Transactions Act of 2023, Rep. Act No. 11967 (2023). https://lawphil.net/statutes/repacts/ra2023/ra_11967_2023.html",3,3,3,3
+Legal,"People may dispute inaccurate personal data and seek correction from the controller under Philippine law.","Data Privacy Act of 2012, Rep. Act No. 10173 (2012). https://privacy.gov.ph/data-privacy-act/",4,5,2,4
+Legal,"The National Privacy Commission requires that withdrawing consent be at least as easy as granting it.","National Privacy Commission. (2023, November 7). Guidelines on consent (NPC Circular No. 2023-04). https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf",5,5,2,5
+Ethical,"Whether disclosure respects privacy depends on who receives information and whether its flow fits the social setting.","Nissenbaum, H. (2004). Privacy as contextual integrity. Washington Law Review, 79(1), 119–158. https://digitalcommons.law.uw.edu/wlr/vol79/iss1/10",4,4,2,3
+Ethical,"Privacy harms include collecting, processing and disseminating information as well as intrusions into private life.","Solove, D. J. (2006). A taxonomy of privacy. University of Pennsylvania Law Review, 154(3), 477–564. https://doi.org/10.2307/40041279",4,3,2,3
+Ethical,"Automated moderation can make decisions harder to understand and obscure whose judgments determine which speech remains visible.","Gorwa, R., Binns, R., & Katzenbach, C. (2020). Algorithmic content moderation: Technical and political challenges in the automation of platform governance. Big Data & Society, 7(1), 1–15. https://doi.org/10.1177/2053951719897945",4,4,3,3
+Ethical,"The Philippine privacy regulator identifies deceptive interface choices as a threat to freely given consent.","National Privacy Commission. (2023, November 7). Guidelines on deceptive design patterns (NPC Advisory No. 2023-01). https://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Advisory-No.-2023-01-Guidelines-on-Deceptive-Design-Patterns_7Nov23.pdf",5,5,2,5
+Ethical,"Combining separate records can reveal facts about a person that none of the individual records disclosed.","Solove, D. J. (2006). A taxonomy of privacy. University of Pennsylvania Law Review, 154(3), 477–564. https://doi.org/10.2307/40041279",5,5,2,5
+```
