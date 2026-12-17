@@ -2,7 +2,7 @@
 
 **Purpose:** Hard limits, hot paths, deliberate inefficiencies to leave alone, expensive operations, and profiling.
 
-**Confidence note:** inferred from db-design-choices.md and architecture on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from design/db-design-choices.md and architecture on 2026-11-23. The code wins (see 16).
 
 ---
 

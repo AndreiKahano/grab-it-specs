@@ -2,7 +2,7 @@
 
 **Purpose:** Numbered incidents, each with what happened, why, how it was found, fix, and lesson. Give confidence in the reconstruction.
 
-**Confidence note:** reconstructed from db-design-choices.md scar tissue and architecture decisions on 2026-11-23. The code wins (see 16).
+**Confidence note:** reconstructed from design/db-design-choices.md scar tissue and architecture decisions on 2026-11-23. The code wins (see 16).
 
 ---
 
@@ -22,7 +22,7 @@
 
 **Lesson:** *Never hard-delete user data in an offline-first system. Soft delete is not optional — it's the sync protocol.* (See 04_CHANGE_RULES #4)
 
-**Confidence:** High — directly from db-design-choices.md §5.
+**Confidence:** High — directly from design/db-design-choices.md §5.
 
 ---
 
@@ -42,7 +42,7 @@
 
 **Lesson:** *Client clocks are untrusted. LWW is only fair if clocks are roughly synchronized. Validate on server; warn on client.* (See 01_ARCHITECTURE debt #4)
 
-**Confidence:** High — inferred from db-design-choices.md §6 "Cost" and architecture decision.
+**Confidence:** High — inferred from design/db-design-choices.md §6 "Cost" and architecture decision.
 
 ---
 
@@ -62,7 +62,7 @@
 
 **Lesson:** *Attribution columns are a security boundary. The server is the only authority. Never accept them from the client.* (See 01_ARCHITECTURE hard boundaries)
 
-**Confidence:** High — from db-design-choices.md §4 and architecture decision.
+**Confidence:** High — from design/db-design-choices.md §4 and architecture decision.
 
 ---
 
@@ -81,9 +81,9 @@
 4. Added natural-key adoption: if pulled row matches local row on natural key, update local instead of inserting duplicate.
 5. Documented in 01_ARCHITECTURE and 04_CHANGE_RULES #2.
 
-**Lesson:** *Server FKs break offline-first sync. Enforce on client; guard on pull; adopt by natural key.* (See db-design-choices.md §3)
+**Lesson:** *Server FKs break offline-first sync. Enforce on client; guard on pull; adopt by natural key.* (See design/db-design-choices.md §3)
 
-**Confidence:** High — directly from db-design-choices.md §3.
+**Confidence:** High — directly from design/db-design-choices.md §3.
 
 ---
 
@@ -101,9 +101,9 @@
 3. Added unit test: edit → verify `synchronizedAt` unchanged → push → verify sent.
 4. Documented in 04_CHANGE_RULES #6 and 03_CODE_STYLE anti-patterns.
 
-**Lesson:** *`synchronized_at` is a sync-engine-only column. Writing it anywhere else silently breaks sync. Guard it.* (See db-design-choices.md §6)
+**Lesson:** *`synchronized_at` is a sync-engine-only column. Writing it anywhere else silently breaks sync. Guard it.* (See design/db-design-choices.md §6)
 
-**Confidence:** High — from db-design-choices.md §6 "Two rules that must never break."
+**Confidence:** High — from design/db-design-choices.md §6 "Two rules that must never break."
 
 ---
 
@@ -119,11 +119,11 @@
 1. Changed unique index to partial: `CREATE UNIQUE INDEX idx_note_tag_live ON note_tag (note_uuid, tag_uuid) WHERE archived_at IS NULL;`
 2. Added migration to drop old index, create partial (idempotent).
 3. Added test: delete link → re-add same tag → verify succeeds.
-4. Documented in 04_CHANGE_RULES #4 and db-design-choices.md §5.
+4. Documented in 04_CHANGE_RULES #4 and design/db-design-choices.md §5.
 
-**Lesson:** *Uniqueness must apply to live rows only. Partial indexes are mandatory for soft-delete tables.* (See db-design-choices.md §5)
+**Lesson:** *Uniqueness must apply to live rows only. Partial indexes are mandatory for soft-delete tables.* (See design/db-design-choices.md §5)
 
-**Confidence:** High — directly from db-design-choices.md §5 and sample schema.
+**Confidence:** High — directly from design/db-design-choices.md §5 and sample schema.
 
 ---
 
@@ -139,11 +139,11 @@
 1. Wrapped column add in `DO $$ BEGIN IF NOT EXISTS (...) THEN ALTER TABLE ... END IF; END $$;` (or use `IF NOT EXISTS` where supported).
 2. Made all migrations idempotent: `CREATE INDEX IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` (Postgres 11+), guarded backfills with `WHERE column IS NULL`.
 3. Added CI step: run migrations twice on clean DB → must succeed.
-4. Documented in db-design-choices.md §9 and 04_CHANGE_RULES.
+4. Documented in design/db-design-choices.md §9 and 04_CHANGE_RULES.
 
-**Lesson:** *Every migration must be idempotent. Test by running twice.* (See db-design-choices.md §9)
+**Lesson:** *Every migration must be idempotent. Test by running twice.* (See design/db-design-choices.md §9)
 
-**Confidence:** High — from db-design-choices.md §9 "Rules."
+**Confidence:** High — from design/db-design-choices.md §9 "Rules."
 
 ---
 
@@ -163,7 +163,7 @@
 
 **Lesson:** *Delta pulls are essential for scale. Design for them from day one, even if MVP skips them.* (See 01_ARCHITECTURE debt #1)
 
-**Confidence:** Medium — inferred from architecture and db-design-choices.md §6 "Cost."
+**Confidence:** Medium — inferred from architecture and design/db-design-choices.md §6 "Cost."
 
 ---
 
@@ -180,9 +180,9 @@
 2. Requires defining natural keys per entity in spec.
 3. Add test: two clients create same notebook → sync both → verify single notebook on server.
 
-**Lesson:** *Natural-key adoption repairs duplicate UUIDs for the same logical record. Define natural keys; implement adoption on pull.* (See db-design-choices.md §3)
+**Lesson:** *Natural-key adoption repairs duplicate UUIDs for the same logical record. Define natural keys; implement adoption on pull.* (See design/db-design-choices.md §3)
 
-**Confidence:** Medium — from db-design-choices.md §3 "Natural-key adoption."
+**Confidence:** Medium — from design/db-design-choices.md §3 "Natural-key adoption."
 
 ---
 
@@ -195,14 +195,14 @@
 **How found:** Post-mortem of beta bug. `git log` showed mixed-scope commit.
 
 **Fix:**
-1. Enforced commit scope rules per git-guidelines.md.
+1. Enforced commit scope rules per development/git-guidelines.md.
 2. Added commitlint rule: scope must match `grab-it-(api|web|android|specs)(/.+)?` or general list.
 3. CI fails on invalid scope.
 4. Documented in 03_CODE_STYLE and 04_CHANGE_RULES #7.
 
-**Lesson:** *Commit scopes are not decorative — they route reviews. Use product/feature scopes; split cross-repo changes.* (See git-guidelines.md Part 1)
+**Lesson:** *Commit scopes are not decorative — they route reviews. Use product/feature scopes; split cross-repo changes.* (See development/git-guidelines.md Part 1)
 
-**Confidence:** High — from git-guidelines.md.
+**Confidence:** High — from development/git-guidelines.md.
 
 ---
 

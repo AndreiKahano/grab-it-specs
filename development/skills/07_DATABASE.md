@@ -2,7 +2,7 @@
 
 **Purpose:** Identity strategy, constraints, deletes, table map, migration strategy, integrity invariants, dangerous operations, and indexing.
 
-**Confidence note:** verified against db-design-choices.md on 2026-11-23. The code wins (see 16).
+**Confidence note:** verified against design/db-design-choices.md on 2026-11-23. The code wins (see 16).
 
 ---
 
@@ -29,7 +29,7 @@
 | `PRIMARY KEY (id)` | Yes | Server-only surrogate |
 | `UNIQUE (uuid)` | Yes | Global identity |
 | `NOT NULL` on `uuid`, `created_at`, `updated_at` | Yes | Required for sync |
-| `REFERENCES` on `*_uuid` | **No** (mostly) | See §3 in db-design-choices.md |
+| `REFERENCES` on `*_uuid` | **No** (mostly) | See §3 in design/db-design-choices.md |
 | Partial unique indexes | Yes | `WHERE archived_at IS NULL` for live uniqueness |
 | `CHECK` on enums | Yes | Closed vocabularies |
 | `GENERATED ALWAYS` on `id` | Yes | Rejects client-supplied `id` |
@@ -71,7 +71,7 @@
 
 ## Table Map (Core Entities)
 
-Based on db-design-choices.md samples. Extend per spec.
+Based on design/db-design-choices.md samples. Extend per spec.
 
 | Table | Purpose | Key Columns | Parent | Syncable |
 |-------|---------|-------------|--------|----------|
@@ -84,7 +84,7 @@ Based on db-design-choices.md samples. Extend per spec.
 | `note_tag` | Link: note ↔ tag | `id`, `uuid`, `note_uuid`, `tag_uuid`, `rank`, `created_by`, `created_at`, `updated_at`, `archived_at` | `note`, `tag` | Yes (members) |
 | `feature` | Settings as rows | `id`, `uuid`, `name`, `value`, `created_at`, `updated_at` | — | Yes (admins) |
 
-**Denormalization columns** (see db-design-choices.md §8):
+**Denormalization columns** (see design/db-design-choices.md §8):
 - `note.workspace_uuid` — read shortcut (avoids `note → notebook → workspace`)
 - `note_tag.rank` — data on placement
 - `jsonb` document columns for variable-shape content

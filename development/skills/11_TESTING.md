@@ -2,7 +2,7 @@
 
 **Purpose:** Honest coverage, how the team gains confidence, what must be tested, manual drills, mocking, and the dimensions that break.
 
-**Confidence note:** inferred from architecture, git-guidelines.md, and db-design-choices.md on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from architecture, development/git-guidelines.md, and design/db-design-choices.md on 2026-11-23. The code wins (see 16).
 
 ---
 

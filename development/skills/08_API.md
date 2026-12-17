@@ -2,7 +2,7 @@
 
 **Purpose:** The response envelope, route inventory with auth, how to add an endpoint, existing validators, versioning, and common mistakes.
 
-**Confidence note:** inferred from architecture, db-design-choices.md, and git-guidelines.md on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from architecture, design/db-design-choices.md, and development/git-guidelines.md on 2026-11-23. The code wins (see 16).
 
 ---
 
@@ -137,7 +137,7 @@ All routes prefixed with `/api/v1`. Auth required unless noted.
 
 ## How to Add an Endpoint
 
-1. **Specs**: Document in `db-design-choices.md` or new spec — route, auth, request/response, error cases.
+1. **Specs**: Document in `design/db-design-choices.md` or new spec — route, auth, request/response, error cases.
 2. **API**: Add route handler in `src/routes/<resource>/`.
 3. **API**: Add validation (Zod/Joi) for body, query, params.
 4. **API**: Add RLS policy or query filter for user scoping.

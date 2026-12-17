@@ -2,7 +2,7 @@
 
 **Purpose:** Comment philosophy (the why, at the line), tooling, naming, error handling, logging, preferred patterns, anti-patterns with the cost that banned each, and commit conventions.
 
-**Confidence note:** inferred from git-guidelines.md and db-design-choices.md on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from development/git-guidelines.md and design/db-design-choices.md on 2026-11-23. The code wins (see 16).
 
 ---
 
@@ -118,7 +118,7 @@
 
 ## Commit Conventions
 
-**Source of truth:** `grab-it-specs/git-guidelines.md` (Part 1).
+**Source of truth:** `grab-it-specs/development/git-guidelines.md` (Part 1).
 
 ### Required Format
 ```

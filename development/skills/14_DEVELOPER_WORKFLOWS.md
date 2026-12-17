@@ -2,7 +2,7 @@
 
 **Purpose:** Setup, then step-by-step recipes for common tasks, each linking the lockstep set or failure story it guards against. End each with "add what surprised you to `INBOX.md`".
 
-**Confidence note:** inferred from git-guidelines.md, architecture, and db-design-choices.md on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from development/git-guidelines.md, architecture, and design/db-design-choices.md on 2026-11-23. The code wins (see 16).
 
 ---
 
@@ -66,7 +66,7 @@ cd grab-it-specs && npm run lint
 **Failure stories:** 06_FAILURE_STORIES #1, #4, #6, #9
 
 **Steps:**
-1. **Specs**: Edit `db-design-choices.md` — add table design, columns, relationships, denormalizations, natural key
+1. **Specs**: Edit `design/db-design-choices.md` — add table design, columns, relationships, denormalizations, natural key
 2. **API**: Create migration `supabase/migrations/NNNN_add_<entity>.sql` (additive, idempotent, backfill, index)
 3. **API**: Add sync endpoints in `src/routes/<entity>/` (push/pull, scoped, allowlist)
 4. **API**: Write integration test (create → push → pull → edit → push → pull on second client)
@@ -92,7 +92,7 @@ cd grab-it-specs && npm run lint
 **Failure stories:** 06_FAILURE_STORIES #7
 
 **Steps:**
-1. **Specs**: Update `db-design-choices.md` — document column, purpose, denormalization if any
+1. **Specs**: Update `design/db-design-choices.md` — document column, purpose, denormalization if any
 2. **API**: Create migration `supabase/migrations/NNNN_add_<col>_to_<table>.sql`:
    - `ADD COLUMN IF NOT EXISTS`
    - Backfill `WHERE col IS NULL`
@@ -157,7 +157,7 @@ cd grab-it-specs && npm run lint
 
 ### 5. Release a New Version
 
-**Versioning:** git-guidelines.md Part 2  
+**Versioning:** development/git-guidelines.md Part 2  
 **Deployment:** 10_DEPLOYMENT  
 **Testing:** 11_TESTING
 
@@ -174,7 +174,7 @@ cd grab-it-specs && npm run lint
 10. **Iterate**: Defects → `a2`, `b2`, `rc2` (same build number)
 11. **Approve**: Final approver signs off on `rcN`
 12. **Deploy**: Exact approved tag to production
-13. **Record**: Update git-guidelines.md release tables, 00_INDEX.md changelog
+13. **Record**: Update development/git-guidelines.md release tables, 00_INDEX.md changelog
 14. **Post-release**: Process INBOX.md, retrospective
 
 **Add what surprised you to `INBOX.md`.**
@@ -284,7 +284,7 @@ cd grab-it-specs && npm run lint
 - `release` — release testing (promoted from `beta`)
 - **No long-lived feature branches** — integrate daily
 
-### Commit Rules (from git-guidelines.md)
+### Commit Rules (from development/git-guidelines.md)
 ```
 scope: Imperative summary
 

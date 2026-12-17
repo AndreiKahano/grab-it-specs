@@ -2,7 +2,7 @@
 
 **Purpose:** The one-paragraph model, components and what each owns, data flows end to end, hard boundaries, decision records, and a ranked debt register. Read this first.
 
-**Confidence note:** inferred from business-logic-v1.0.md, db-design-choices.md, and repo structure on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from analysis/business-logic-v1.0.md, design/db-design-choices.md, and repo structure on 2026-11-23. The code wins (see 16).
 
 ---
 

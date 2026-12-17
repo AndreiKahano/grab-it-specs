@@ -38,7 +38,7 @@
 | 04 | Change Rules | 2026-11-23 | inferred from db-design-choices |
 | 05 | Debugging Playbook | 2026-11-23 | inferred |
 | 06 | Failure Stories | 2026-11-23 | inferred |
-| 07 | Database | 2026-11-23 | verified against db-design-choices.md |
+| 07 | Database | 2026-11-23 | verified against design/db-design-choices.md |
 | 08 | API | 2026-11-23 | inferred |
 | 09 | Security | 2026-11-23 | inferred from business-logic |
 | 10 | Deployment | 2026-11-23 | inferred from git-guidelines |

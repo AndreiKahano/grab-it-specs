@@ -2,7 +2,7 @@
 
 **Purpose:** Threat model, authentication, authorization layers, secrets handling, injection surfaces, debug gates, accepted gaps, and a change checklist.
 
-**Confidence note:** inferred from business-logic-v1.0.md (security layer), db-design-choices.md (attribution), and architecture on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from analysis/business-logic-v1.0.md (security layer), design/db-design-choices.md (attribution), and architecture on 2026-11-23. The code wins (see 16).
 
 ---
 

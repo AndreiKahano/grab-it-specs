@@ -11,7 +11,7 @@
 
 **Reasoning:** Users create data offline. Waiting for server round-trip breaks UX. Client-minted UUIDs work everywhere without coordination.
 
-**Evidence:** db-design-choices.md §3 — "The creating client mints the `uuid`, and every relationship stores the parent's `uuid`."
+**Evidence:** design/db-design-choices.md §3 — "The creating client mints the `uuid`, and every relationship stores the parent's `uuid`."
 
 **Source story:** Incident 4 (06_FAILURE_STORIES) — Declared FK on server blocked child-before-parent sync. Removing server FKs restored offline-first guarantee.
 
@@ -22,7 +22,7 @@
 
 **Reasoning:** Hard delete leaves nothing to sync. Other clients push the row back. Soft delete creates a tombstone that travels like any edit.
 
-**Evidence:** db-design-choices.md §5 — "A real `DELETE` leaves nothing to sync, so the other clients would push the row straight back."
+**Evidence:** design/db-design-choices.md §5 — "A real `DELETE` leaves nothing to sync, so the other clients would push the row straight back."
 
 **Source story:** Incident 1 (06_FAILURE_STORIES) — Hard delete caused "deleted notes come back." Soft delete fixed it permanently.
 
@@ -33,7 +33,7 @@
 
 **Reasoning:** These columns enforce ownership ("authors edit only their own notes"). Client-supplied values let anyone claim anything.
 
-**Evidence:** db-design-choices.md §4 — "The server stamps the actor columns and never accepts them from a client."
+**Evidence:** design/db-design-choices.md §4 — "The server stamps the actor columns and never accepts them from a client."
 
 **Source story:** Incident 3 (06_FAILURE_STORIES) — Client sent forged `created_by` → ownership bypass. Push allowlist exclusion fixed it.
 
@@ -44,7 +44,7 @@
 
 **Reasoning:** Most rows have one natural editor. Row-level LWW needs only one timestamp. SQLite has 1-second precision, so edit+delete in same second share a stamp — delete must win.
 
-**Evidence:** db-design-choices.md §6 — Server upsert `WHERE note.updated_at < EXCLUDED.updated_at OR (delete wins tie)`.
+**Evidence:** design/db-design-choices.md §6 — Server upsert `WHERE note.updated_at < EXCLUDED.updated_at OR (delete wins tie)`.
 
 **Source story:** Incident 2 (06_FAILURE_STORIES) — Clock skew made fast clock win. Server timestamp validation added.
 
@@ -55,7 +55,7 @@
 
 **Reasoning:** Two rules that must never break: (1) every local mutation bumps `updated_at`, (2) only sync writes `synchronized_at`. Break either → row silently stops syncing.
 
-**Evidence:** db-design-choices.md §6 — "Two rules that must never break: every local mutation bumps `updated_at`, and only sync writes `synchronized_at`."
+**Evidence:** design/db-design-choices.md §6 — "Two rules that must never break: every local mutation bumps `updated_at`, and only sync writes `synchronized_at`."
 
 **Source story:** Incident 5 (06_FAILURE_STORIES) — Developer wrote `synchronized_at` on edit → row appeared clean → edits never pushed. Silent sync stop.
 
@@ -66,7 +66,7 @@
 
 **Reasoning:** Child may arrive before parent; clients hold partial datasets; soft deletes never remove parents; re-parenting without constraint rebuild.
 
-**Evidence:** db-design-choices.md §3 — "Most server foreign keys are not declared... because a child batch that arrives before its parent fails."
+**Evidence:** design/db-design-choices.md §3 — "Most server foreign keys are not declared... because a child batch that arrives before its parent fails."
 
 **Source story:** Incident 4 (06_FAILURE_STORIES) — Declared FK blocked offline child-before-parent. Dropping FKs + orphan guard + natural-key adoption fixed it.
 
@@ -77,7 +77,7 @@
 
 **Reasoning:** Old clients must survive. Deploy retries must succeed. Schema evolves while multiple client versions run.
 
-**Evidence:** db-design-choices.md §9 — "Apply the migration before deploying code that reads it. Never edit an applied script; write a new one."
+**Evidence:** design/db-design-choices.md §9 — "Apply the migration before deploying code that reads it. Never edit an applied script; write a new one."
 
 **Source story:** Incident 7 (06_FAILURE_STORIES) — Non-idempotent migration failed on deploy retry. Idempotent pattern fixed it.
 
@@ -99,7 +99,7 @@
 
 **Reasoning:** Scopes tell reviewers *what* is affected. Wrong scope → missed review → bugs in beta.
 
-**Evidence:** git-guidelines.md Part 1 — "Choose the most specific scope that still describes the whole commit."
+**Evidence:** development/git-guidelines.md Part 1 — "Choose the most specific scope that still describes the whole commit."
 
 **Source story:** Incident 10 (06_FAILURE_STORIES) — `ui:` scope hid API change. Reviewer missed it. Bug shipped.
 
@@ -110,7 +110,7 @@
 
 **Reasoning:** Build numbers reflect actual development timeline. Gaps don't consume numbers. Predictable, auditable.
 
-**Evidence:** git-guidelines.md Part 2 — "Build `001` anchored to ISO week of each repo's first commit... weeks with no commits are skipped."
+**Evidence:** development/git-guidelines.md Part 2 — "Build `001` anchored to ISO week of each repo's first commit... weeks with no commits are skipped."
 
 **Source story:** 2026-07-04 retroactive tag reconstruction — tags now match real history, not tagging start date.
 

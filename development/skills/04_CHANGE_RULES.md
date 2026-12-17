@@ -2,7 +2,7 @@
 
 **Purpose:** Every lockstep set as numbered file paths with *Miss →* notes, hidden dependencies, high-risk areas, and what to retest.
 
-**Confidence note:** inferred from db-design-choices.md, git-guidelines.md, and architecture on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from design/db-design-choices.md, development/git-guidelines.md, and architecture on 2026-11-23. The code wins (see 16).
 
 ---
 
@@ -16,7 +16,7 @@ Each set is a group of files across repositories that **must change together**. 
 
 | Repo | File/Path | Role |
 |------|-----------|------|
-| `grab-it-specs` | `db-design-choices.md` | Design doc: table, columns, relationships, denormalizations |
+| `grab-it-specs` | `design/db-design-choices.md` | Design doc: table, columns, relationships, denormalizations |
 | `grab-it-api` | `supabase/migrations/NNNN_description.sql` | Server schema: additive, idempotent, backfill, index |
 | `grab-it-api` | `src/routes/<entity>/` | Sync endpoints (push/pull) |
 | `grab-it-android` | `data/local/db/entity/<Entity>.kt` | SQLite entity + DAO |
@@ -124,7 +124,7 @@ Each set is a group of files across repositories that **must change together**. 
 | Repo | File/Path | Role |
 |------|-----------|------|
 | All | Every commit message | `scope: Imperative summary` format |
-| `grab-it-specs` | `git-guidelines.md` | Source of truth for scopes |
+| `grab-it-specs` | `development/git-guidelines.md` | Source of truth for scopes |
 
 **Miss →** Wrong scope → changelog noise, missed reviews, broken tooling.
 **Retest:** `git log --oneline` → verify all commits have valid scope per git-guidelines.
@@ -136,7 +136,7 @@ Each set is a group of files across repositories that **must change together**. 
 | Repo | File/Path | Role |
 |------|-----------|------|
 | All | Tag creation script/CI | Weekly `00Z` from ISO week of first commit |
-| `grab-it-specs` | `git-guidelines.md` | Tag derivation rules |
+| `grab-it-specs` | `development/git-guidelines.md` | Tag derivation rules |
 
 **Miss →** Tag gap → build number drift, confusing history, broken promotion.
 **Retest:** Verify tags match ISO week commit history per git-guidelines rules.

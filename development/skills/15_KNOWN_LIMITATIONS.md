@@ -2,7 +2,7 @@
 
 **Purpose:** Gaps ordered by how likely they are to surprise: drift, deferred features, architectural constraints, security weaknesses, bugs, and a ranked list of redesign candidates.
 
-**Confidence note:** inferred from architecture, db-design-choices.md, and failure stories on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from architecture, design/db-design-choices.md, and failure stories on 2026-11-23. The code wins (see 16).
 
 ---
 

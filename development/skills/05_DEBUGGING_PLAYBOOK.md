@@ -2,7 +2,7 @@
 
 **Purpose:** Where the logs are, then each symptom (by its exact message) with its causes by frequency and a diagnostic shortcut. Add useful commands.
 
-**Confidence note:** inferred from architecture and db-design-choices.md on 2026-11-23. The code wins (see 16).
+**Confidence note:** inferred from architecture and design/db-design-choices.md on 2026-11-23. The code wins (see 16).
 
 ---
 

@@ -2,13 +2,13 @@
 
 **Purpose:** Release order across components, how each deployable ships and what it needs, tags, and a release checklist.
 
-**Confidence note:** verified against git-guidelines.md (Part 2) on 2026-11-23. The code wins (see 16).
+**Confidence note:** verified against development/git-guidelines.md (Part 2) on 2026-11-23. The code wins (see 16).
 
 ---
 
 ## Release Order (Maturity-Based Branching)
 
-Per git-guidelines.md, the project follows a **maturity-based branching model**:
+Per development/git-guidelines.md, the project follows a **maturity-based branching model**:
 
 ```
 main → beta → release → production
@@ -20,7 +20,7 @@ main → beta → release → production
 | `beta` | QA / System Testing | System testing against major product claims, defect correction, stabilization |
 | `release` | Bundled Release Testing | Builds published for independent integration testing, candidate iteration, final production approval |
 
-**Promotion Rules (from git-guidelines.md):**
+**Promotion Rules (from development/git-guidelines.md):**
 1. Develop on `main`
 2. Promote `main` → `beta` when ready for system testing
 3. Gate promotion on QA results
@@ -79,7 +79,7 @@ main → beta → release → production
 
 ## Version Format
 
-Per git-guidelines.md: `<prefix>.0X.Y.00Z`
+Per development/git-guidelines.md: `<prefix>.0X.Y.00Z`
 
 | Component | Prefix | Formula |
 |-----------|--------|---------|
@@ -105,7 +105,7 @@ Per git-guidelines.md: `<prefix>.0X.Y.00Z`
 
 ---
 
-## Tag Derivation Rules (from git-guidelines.md)
+## Tag Derivation Rules (from development/git-guidelines.md)
 
 1. **Start at first commit's week** — `001` on ISO week of repo's first commit
 2. **No commits, no tag** — Weeks with no commits skipped, no build number consumed
@@ -164,7 +164,7 @@ Per git-guidelines.md: `<prefix>.0X.Y.00Z`
 - [ ] Rollback plan ready (previous tag)
 
 ### Post-Release
-- [ ] Tag recorded in git-guidelines.md release tables
+- [ ] Tag recorded in development/git-guidelines.md release tables
 - [ ] 00_INDEX.md changelog updated
 - [ ] INBOX.md processed (promote proven practices to 16)
 - [ ] Retrospective: what surprised you? → add to INBOX.md
@@ -173,7 +173,7 @@ Per git-guidelines.md: `<prefix>.0X.Y.00Z`
 
 ## Maintenance Releases (Post-Production Defects)
 
-Per git-guidelines.md:
+Per development/git-guidelines.md:
 1. Open separate maintenance branch from production baseline
 2. Increment Minor `Y`, reset Patch `00Z` to `001`, retain Major `0X`
 3. Same controlled development, testing, candidate, approval gates
@@ -228,8 +228,8 @@ Per git-guidelines.md:
 
 | Topic | Document |
 |-------|----------|
-| Versioning rules | git-guidelines.md (Part 2) |
-| Branching model | git-guidelines.md (Branching Models) |
+| Versioning rules | development/git-guidelines.md (Part 2) |
+| Branching model | development/git-guidelines.md (Branching Models) |
 | Lockstep sets for release | 04_CHANGE_RULES |
 | Failure stories (migration, tagging) | 06_FAILURE_STORIES #7, #10 |
 | Developer workflows (release process) | 14_DEVELOPER_WORKFLOWS |
